@@ -1,0 +1,249 @@
+{
+  "info": {
+    "name": "StaffSync HRMS API",
+    "description": "Complete REST API collection for StaffSync Human Resource Management System (MERN Stack).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+        },
+        {
+          "name": "Setup Status",
+          "request": { "method": "GET", "url": "{{baseUrl}}/auth/setup-status" }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"hr@staffsync.com\",\n  \"password\": \"StaffSync@123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": { "method": "GET", "url": "{{baseUrl}}/auth/me" }
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"StaffSync@123\",\n  \"newPassword\": \"NewPass@123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/change-password"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Get Role Dashboard Stats",
+          "request": { "method": "GET", "url": "{{baseUrl}}/dashboard" }
+        },
+        {
+          "name": "Get HR Dashboard (HR Only)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/hr" }
+        },
+        {
+          "name": "Get Manager Dashboard (Manager Only)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/manager" }
+        },
+        {
+          "name": "Get Employee Portal (Employee Only)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/employee" }
+        }
+      ]
+    },
+    {
+      "name": "Departments",
+      "item": [
+        {
+          "name": "List Departments",
+          "request": { "method": "GET", "url": "{{baseUrl}}/departments" }
+        },
+        {
+          "name": "Create Department (HR)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Quality Assurance\",\n  \"code\": \"QA\",\n  \"description\": \"Automated and manual software testing.\"\n}"
+            },
+            "url": "{{baseUrl}}/departments"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Employees",
+      "item": [
+        {
+          "name": "List Employees",
+          "request": { "method": "GET", "url": "{{baseUrl}}/employees?search=&status=Active" }
+        },
+        {
+          "name": "Create Employee (HR)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Karan\",\n  \"lastName\": \"Mehta\",\n  \"email\": \"karan.mehta@staffsync.com\",\n  \"password\": \"StaffSync@123\",\n  \"phone\": \"+91 98765 11223\",\n  \"designation\": \"Backend Engineer\",\n  \"role\": \"employee\"\n}"
+            },
+            "url": "{{baseUrl}}/employees"
+          }
+        },
+        {
+          "name": "Create Manager (HR)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Neha\",\n  \"lastName\": \"Kapoor\",\n  \"email\": \"neha.kapoor@staffsync.com\",\n  \"password\": \"StrongPass@123\",\n  \"designation\": \"QA Manager\",\n  \"employmentStatus\": \"Active\"\n}"
+            },
+            "url": "{{baseUrl}}/employees/managers"
+          }
+        },
+        {
+          "name": "Update My Personal Profile",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"+91 99999 88888\",\n  \"address\": \"100 MG Road, Bengaluru\"\n}"
+            },
+            "url": "{{baseUrl}}/employees/me/profile"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Leave Management",
+      "item": [
+        {
+          "name": "List Leaves",
+          "request": { "method": "GET", "url": "{{baseUrl}}/leaves" }
+        },
+        {
+          "name": "Apply Leave",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"leaveType\": \"Casual Leave\",\n  \"startDate\": \"2026-12-15\",\n  \"endDate\": \"2026-12-16\",\n  \"reason\": \"Personal family commitment.\"\n}"
+            },
+            "url": "{{baseUrl}}/leaves"
+          }
+        },
+        {
+          "name": "Review Leave (Manager / HR)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Approved\",\n  \"reviewComment\": \"Approved as requested.\"\n}"
+            },
+            "url": "{{baseUrl}}/leaves/:id/review"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Attendance",
+      "item": [
+        {
+          "name": "Check In",
+          "request": { "method": "POST", "url": "{{baseUrl}}/attendance/check-in" }
+        },
+        {
+          "name": "Check Out",
+          "request": { "method": "POST", "url": "{{baseUrl}}/attendance/check-out" }
+        },
+        {
+          "name": "Get Today Attendance",
+          "request": { "method": "GET", "url": "{{baseUrl}}/attendance/today" }
+        },
+        {
+          "name": "Get Attendance Records",
+          "request": { "method": "GET", "url": "{{baseUrl}}/attendance" }
+        },
+        {
+          "name": "Attendance Report (HR / Manager)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/attendance/report" }
+        }
+      ]
+    },
+    {
+      "name": "Announcements",
+      "item": [
+        {
+          "name": "List Announcements",
+          "request": { "method": "GET", "url": "{{baseUrl}}/announcements" }
+        },
+        {
+          "name": "Create Announcement (HR)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Year-End Holiday Schedule\",\n  \"description\": \"Company offices will remain closed on December 25th.\",\n  \"category\": \"Holiday\",\n  \"isImportant\": true\n}"
+            },
+            "url": "{{baseUrl}}/announcements"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Training & Development",
+      "item": [
+        {
+          "name": "List Trainings",
+          "request": { "method": "GET", "url": "{{baseUrl}}/trainings" }
+        },
+        {
+          "name": "Create Training (Manager / HR)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Node.js Performance Tuning\",\n  \"description\": \"Profiling event loops, memory usage, and MongoDB indexes.\",\n  \"category\": \"Technical\",\n  \"trainingDate\": \"2026-12-20\",\n  \"duration\": \"3 Hours\",\n  \"instructor\": \"Rohan Verma\",\n  \"maxParticipants\": 25,\n  \"status\": \"Upcoming\"\n}"
+            },
+            "url": "{{baseUrl}}/trainings"
+          }
+        },
+        {
+          "name": "Register for Training",
+          "request": { "method": "POST", "url": "{{baseUrl}}/trainings/:id/register" }
+        }
+      ]
+    }
+  ]
+}

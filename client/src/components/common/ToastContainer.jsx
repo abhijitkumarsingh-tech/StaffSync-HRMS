@@ -17,7 +17,7 @@ const ToastContainer = () => {
       {toasts.map((item) => (
         <div
           key={item.id}
-          className="bg-white border rounded-3 shadow-lg p-3 d-flex align-items-start gap-2"
+          className="ss-toast p-3 d-flex align-items-start gap-2"
           role="alert"
         >
           <i className={`bi ${ICON_MAP[item.type] || ICON_MAP.info} fs-5`} />

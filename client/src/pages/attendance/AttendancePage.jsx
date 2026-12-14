@@ -165,7 +165,7 @@ const AttendancePage = () => {
       {/* Daily Check-In / Check-Out Banner */}
       <div className="ss-card p-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
         <div>
-          <h5 className="fw-bold mb-1" style={{ color: '#0f294a' }}>
+          <h5 className="ss-page-title mb-1">
             Daily Attendance Tracker
           </h5>
           <p className="text-muted small mb-0">
@@ -370,7 +370,7 @@ const AttendancePage = () => {
                                 className="progress-bar"
                                 style={{
                                   width: `${row.attendanceRate}%`,
-                                  backgroundColor: '#0d9488',
+                                  backgroundColor: '#10b981',
                                 }}
                               />
                             </div>

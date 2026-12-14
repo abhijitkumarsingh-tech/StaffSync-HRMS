@@ -191,7 +191,7 @@ const TrainingPage = () => {
       <div className="ss-card p-3 p-md-4">
         <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-3">
           <div>
-            <h5 className="fw-bold mb-1" style={{ color: '#0f294a' }}>
+            <h5 className="ss-page-title mb-1">
               Training & Development Programs
             </h5>
             <p className="text-muted small mb-0">
@@ -260,7 +260,7 @@ const TrainingPage = () => {
                       <span className="ss-badge ss-badge-info">{tr.category}</span>
                       <StatusBadge status={tr.status} />
                     </div>
-                    <h6 className="fw-bold mb-2" style={{ color: '#0f294a' }}>
+                    <h6 className="ss-page-title mb-2">
                       {tr.title}
                     </h6>
                     <p className="text-muted small mb-3">{tr.description}</p>

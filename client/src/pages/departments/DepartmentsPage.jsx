@@ -106,7 +106,7 @@ const DepartmentsPage = () => {
     <div className="d-flex flex-column gap-3">
       <div className="ss-card p-4 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
         <div>
-          <h5 className="fw-bold mb-1" style={{ color: '#0f294a' }}>
+          <h5 className="ss-page-title mb-1">
             Departments & Structure
           </h5>
           <p className="text-muted small mb-0">
@@ -136,7 +136,7 @@ const DepartmentsPage = () => {
                 <div>
                   <div className="d-flex align-items-start justify-content-between gap-2 mb-2">
                     <div>
-                      <span className="badge bg-light text-dark border mb-1">{dept.code}</span>
+                      <span className="ss-badge ss-badge-teal mb-2">{dept.code}</span>
                       <h6 className="fw-bold mb-0">{dept.name}</h6>
                     </div>
                     <StatusBadge status={dept.isActive ? 'Active' : 'Inactive'} />

@@ -28,7 +28,7 @@ const AttendanceBarChart = ({ data = [] }) => {
               </span>
               <div
                 className="w-100 d-flex flex-column justify-content-end rounded-top overflow-hidden"
-                style={{ maxWidth: 34, height: '140px', backgroundColor: '#f1f5f9' }}
+                style={{ maxWidth: 34, height: '140px', backgroundColor: 'rgba(148, 163, 184, 0.12)' }}
               >
                 {item.absent > 0 && (
                   <div style={{ height: `${absentPct}%`, backgroundColor: '#ef4444' }} />
@@ -37,7 +37,7 @@ const AttendanceBarChart = ({ data = [] }) => {
                   <div style={{ height: `${latePct}%`, backgroundColor: '#f59e0b' }} />
                 )}
                 {item.present > 0 && (
-                  <div style={{ height: `${presentPct}%`, backgroundColor: '#0d9488' }} />
+                  <div style={{ height: `${presentPct}%`, backgroundColor: '#10b981' }} />
                 )}
               </div>
               <span className="text-muted mt-2" style={{ fontSize: '0.75rem', fontWeight: 500 }}>
@@ -49,7 +49,7 @@ const AttendanceBarChart = ({ data = [] }) => {
       </div>
       <div className="d-flex flex-wrap gap-3 justify-content-center mt-3 pt-2 border-top small text-muted">
         <span className="d-inline-flex align-items-center gap-1">
-          <span className="rounded-circle d-inline-block" style={{ width: 10, height: 10, backgroundColor: '#0d9488' }} />
+          <span className="rounded-circle d-inline-block" style={{ width: 10, height: 10, backgroundColor: '#10b981' }} />
           Present
         </span>
         <span className="d-inline-flex align-items-center gap-1">

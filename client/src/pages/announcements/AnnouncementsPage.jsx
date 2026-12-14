@@ -120,7 +120,7 @@ const AnnouncementsPage = () => {
       <div className="ss-card p-3 p-md-4">
         <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-3">
           <div>
-            <h5 className="fw-bold mb-1" style={{ color: '#0f294a' }}>
+            <h5 className="ss-page-title mb-1">
               Announcements & Company News
             </h5>
             <p className="text-muted small mb-0">
@@ -201,7 +201,7 @@ const AnnouncementsPage = () => {
               <div
                 key={item._id}
                 className="ss-card p-4"
-                style={item.isImportant ? { borderLeft: '4px solid #dc2626' } : undefined}
+                style={item.isImportant ? { borderLeft: '4px solid #ef4444' } : undefined}
               >
                 <div className="d-flex flex-column flex-sm-row align-items-sm-start justify-content-between gap-2 mb-2">
                   <div>
@@ -216,7 +216,7 @@ const AnnouncementsPage = () => {
                         Published {new Date(item.publishedAt).toLocaleDateString()}
                       </span>
                     </div>
-                    <h6 className="fw-bold mb-0 fs-5" style={{ color: '#0f294a' }}>
+                    <h6 className="ss-page-title mb-0 fs-5">
                       {item.title}
                     </h6>
                   </div>

@@ -74,20 +74,16 @@ const DashboardPage = ({ portalRole }) => {
   return (
     <div className="d-flex flex-column gap-4">
       {/* Welcome Banner */}
-      <div
-        className="p-4 rounded-4 text-white d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3"
-        style={{
-          background: 'linear-gradient(120deg, #0f294a 0%, #134e5e 100%)',
-        }}
-      >
+      <div className="ss-hero-banner p-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
         <div>
-          <span className="badge bg-white bg-opacity-25 text-white mb-2 text-uppercase">
+          <span className="ss-role-pill mb-2">
+            <i className="bi bi-stars" />
             {role === 'hr' ? 'HR Control Center' : role === 'manager' ? 'Manager Workspace' : 'Employee Portal'}
           </span>
           <h4 className="fw-bold mb-1">
             Welcome back, {employee ? `${employee.firstName} ${employee.lastName}` : user?.email}
           </h4>
-          <p className="mb-0 text-white-50 small">
+          <p className="mb-0 text-secondary small">
             {employee?.designation || 'Team Member'}
             {employee?.department?.name ? ` • ${employee.department.name}` : ''}
             {employee?.employeeId ? ` • ID: ${employee.employeeId}` : ''}
@@ -95,7 +91,7 @@ const DashboardPage = ({ portalRole }) => {
         </div>
 
         <div className="d-flex flex-wrap gap-2">
-          <Link to="/attendance" className="btn btn-light btn-sm fw-semibold px-3">
+          <Link to="/attendance" className="btn btn-navy btn-sm fw-semibold px-3">
             <i className="bi bi-clock me-1" /> Attendance
           </Link>
           <Link to="/leaves" className="btn btn-teal btn-sm fw-semibold px-3">
@@ -208,7 +204,7 @@ const DashboardPage = ({ portalRole }) => {
               <div className="ss-card p-4 h-100">
                 <div className="d-flex justify-content-between align-items-center mb-3">
                   <h6 className="fw-bold mb-0">Pending Leave Requests</h6>
-                  <Link to="/leaves" className="small text-decoration-none fw-semibold" style={{ color: '#0d9488' }}>
+                  <Link to="/leaves" className="small text-decoration-none fw-semibold ss-accent-link">
                     Review all →
                   </Link>
                 </div>
@@ -316,10 +312,10 @@ const DashboardPage = ({ portalRole }) => {
                 <DonutChart
                   centerLabel="Team"
                   segments={[
-                    { label: 'Present', value: data.teamAttendanceBreakdown.present, color: '#0d9488' },
+                    { label: 'Present', value: data.teamAttendanceBreakdown.present, color: '#10b981' },
                     { label: 'Late', value: data.teamAttendanceBreakdown.late, color: '#f59e0b' },
                     { label: 'Absent', value: data.teamAttendanceBreakdown.absent, color: '#ef4444' },
-                    { label: 'Not Marked', value: data.teamAttendanceBreakdown.notMarked, color: '#94a3b8' },
+                    { label: 'Not Marked', value: data.teamAttendanceBreakdown.notMarked, color: '#64748b' },
                   ]}
                 />
               </div>
@@ -329,7 +325,7 @@ const DashboardPage = ({ portalRole }) => {
               <div className="ss-card p-4 h-100">
                 <div className="d-flex justify-content-between align-items-center mb-3">
                   <h6 className="fw-bold mb-0">Pending Team Leave Requests</h6>
-                  <Link to="/leaves" className="small text-decoration-none fw-semibold" style={{ color: '#0d9488' }}>
+                  <Link to="/leaves" className="small text-decoration-none fw-semibold ss-accent-link">
                     Manage Leaves →
                   </Link>
                 </div>
@@ -434,7 +430,7 @@ const DashboardPage = ({ portalRole }) => {
                   </p>
 
                   {data.todayAttendance ? (
-                    <div className="p-3 rounded-3 bg-light border mb-3">
+                    <div className="p-3 ss-subcard mb-3">
                       <div className="d-flex justify-content-between align-items-center mb-2">
                         <span className="small text-muted">Status</span>
                         <StatusBadge status={data.todayAttendance.status} />
@@ -463,7 +459,7 @@ const DashboardPage = ({ portalRole }) => {
                       </div>
                     </div>
                   ) : (
-                    <div className="p-3 rounded-3 bg-light border mb-3 text-center small text-muted">
+                    <div className="p-3 ss-subcard mb-3 text-center small text-muted">
                       You have not checked in yet today.
                     </div>
                   )}
@@ -508,7 +504,7 @@ const DashboardPage = ({ portalRole }) => {
                 <DonutChart
                   centerLabel="Days"
                   segments={[
-                    { label: 'Present', value: data.attendanceSummary.present, color: '#0d9488' },
+                    { label: 'Present', value: data.attendanceSummary.present, color: '#10b981' },
                     { label: 'Late', value: data.attendanceSummary.late, color: '#f59e0b' },
                     { label: 'Absent', value: data.attendanceSummary.absent, color: '#ef4444' },
                   ]}
@@ -535,7 +531,7 @@ const AnnouncementsAndTrainingPanels = ({ announcements = [], trainings = [], tw
         <div className="ss-card p-4 h-100">
           <div className="d-flex justify-content-between align-items-center mb-3">
             <h6 className="fw-bold mb-0">Latest Announcements</h6>
-            <Link to="/announcements" className="small text-decoration-none fw-semibold" style={{ color: '#0d9488' }}>
+            <Link to="/announcements" className="small text-decoration-none fw-semibold ss-accent-link">
               View all →
             </Link>
           </div>
@@ -544,10 +540,10 @@ const AnnouncementsAndTrainingPanels = ({ announcements = [], trainings = [], tw
           ) : (
             <div className="d-flex flex-column gap-2">
               {announcements.slice(0, 3).map((ann) => (
-                <div key={ann._id} className="p-2.5 p-3 rounded-3 bg-light border">
+                <div key={ann._id} className="p-3 ss-subcard ss-subcard-hover">
                   <div className="d-flex align-items-center gap-2 mb-1">
-                    {ann.isImportant && <span className="badge bg-danger">Important</span>}
-                    <span className="fw-semibold small text-dark">{ann.title}</span>
+                    {ann.isImportant && <span className="ss-badge ss-badge-danger">Important</span>}
+                    <span className="fw-semibold small">{ann.title}</span>
                   </div>
                   <p className="text-muted small mb-1 text-truncate">{ann.description}</p>
                   <span className="text-muted" style={{ fontSize: '0.72rem' }}>
@@ -564,7 +560,7 @@ const AnnouncementsAndTrainingPanels = ({ announcements = [], trainings = [], tw
         <div className="ss-card p-4 h-100">
           <div className="d-flex justify-content-between align-items-center mb-3">
             <h6 className="fw-bold mb-0">Upcoming Training Programs</h6>
-            <Link to="/training" className="small text-decoration-none fw-semibold" style={{ color: '#0d9488' }}>
+            <Link to="/training" className="small text-decoration-none fw-semibold ss-accent-link">
               Explore →
             </Link>
           </div>
@@ -575,10 +571,10 @@ const AnnouncementsAndTrainingPanels = ({ announcements = [], trainings = [], tw
               {trainings.slice(0, 3).map((tr) => (
                 <div
                   key={tr._id}
-                  className="p-3 rounded-3 bg-light border d-flex align-items-center justify-content-between gap-2"
+                  className="p-3 ss-subcard ss-subcard-hover d-flex align-items-center justify-content-between gap-2"
                 >
                   <div className="min-w-0">
-                    <div className="fw-semibold small text-dark text-truncate">{tr.title}</div>
+                    <div className="fw-semibold small text-truncate">{tr.title}</div>
                     <div className="text-muted" style={{ fontSize: '0.75rem' }}>
                       {new Date(tr.trainingDate).toLocaleDateString()} • {tr.duration} • {tr.category}
                     </div>

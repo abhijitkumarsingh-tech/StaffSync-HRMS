@@ -1,4 +1,4 @@
-const PALETTE = ['#0f294a', '#0d9488', '#3b82f6', '#f59e0b', '#6366f1', '#ec4899'];
+const PALETTE = ['#10b981', '#38bdf8', '#818cf8', '#f59e0b', '#ec4899', '#2dd4bf'];
 
 const DonutChart = ({ segments = [], centerLabel = 'Total' }) => {
   const total = segments.reduce((sum, s) => sum + (s.value || 0), 0);
@@ -16,7 +16,7 @@ const DonutChart = ({ segments = [], centerLabel = 'Total' }) => {
             cy="70"
             r={radius}
             fill="transparent"
-            stroke="#e2e8f0"
+            stroke="rgba(148, 163, 184, 0.16)"
             strokeWidth="18"
           />
           {total > 0 &&
@@ -43,7 +43,9 @@ const DonutChart = ({ segments = [], centerLabel = 'Total' }) => {
             })}
         </svg>
         <div className="position-absolute top-50 start-50 translate-middle text-center">
-          <div className="fw-bold fs-4 text-dark lh-1">{total}</div>
+          <div className="fw-bold fs-4 lh-1" style={{ color: 'var(--ss-text)' }}>
+            {total}
+          </div>
           <div className="text-muted" style={{ fontSize: '0.7rem' }}>
             {centerLabel}
           </div>
@@ -71,7 +73,9 @@ const DonutChart = ({ segments = [], centerLabel = 'Total' }) => {
                   />
                   {seg.label}
                 </span>
-                <span className="fw-semibold text-dark">{seg.value}</span>
+                <span className="fw-semibold" style={{ color: 'var(--ss-text)' }}>
+                  {seg.value}
+                </span>
               </div>
             ))}
           </div>

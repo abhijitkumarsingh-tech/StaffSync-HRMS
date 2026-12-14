@@ -263,7 +263,7 @@ const EmployeesPage = () => {
       <div className="ss-card p-3 p-md-4">
         <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-3">
           <div>
-            <h5 className="fw-bold mb-1" style={{ color: '#0f294a' }}>
+            <h5 className="ss-page-title mb-1">
               {isHR ? 'Employee Directory' : 'Assigned Team Members'}
             </h5>
             <p className="text-muted small mb-0">

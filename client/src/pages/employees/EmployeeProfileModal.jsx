@@ -35,7 +35,7 @@ const EmployeeProfileModal = ({ employee, onClose }) => {
 
           <div className="row g-3 pt-4">
             <div className="col-md-6">
-              <div className="p-3 rounded-3 bg-light border h-100">
+              <div className="p-3 ss-subcard h-100">
                 <h6 className="fw-bold small text-uppercase text-muted mb-3">Contact Details</h6>
                 <div className="small d-flex flex-column gap-2">
                   <div>
@@ -55,7 +55,7 @@ const EmployeeProfileModal = ({ employee, onClose }) => {
             </div>
 
             <div className="col-md-6">
-              <div className="p-3 rounded-3 bg-light border h-100">
+              <div className="p-3 ss-subcard h-100">
                 <h6 className="fw-bold small text-uppercase text-muted mb-3">Organization Info</h6>
                 <div className="small d-flex flex-column gap-2">
                   <div>
@@ -83,7 +83,7 @@ const EmployeeProfileModal = ({ employee, onClose }) => {
             </div>
 
             <div className="col-12">
-              <div className="p-3 rounded-3 bg-light border">
+              <div className="p-3 ss-subcard">
                 <h6 className="fw-bold small text-uppercase text-muted mb-2">Leave Balance</h6>
                 <div className="row g-2 text-center">
                   {[
@@ -93,8 +93,13 @@ const EmployeeProfileModal = ({ employee, onClose }) => {
                     { label: 'Emergency', val: employee.leaveBalance?.emergency ?? 0 },
                   ].map((item) => (
                     <div key={item.label} className="col-6 col-sm-3">
-                      <div className="bg-white rounded-3 p-2 border">
-                        <div className="fw-bold text-dark">{item.val}d</div>
+                      <div
+                        className="rounded-3 p-2 border"
+                        style={{ backgroundColor: 'var(--ss-surface)' }}
+                      >
+                        <div className="fw-bold" style={{ color: 'var(--ss-emerald-bright)' }}>
+                          {item.val}d
+                        </div>
                         <div className="text-muted" style={{ fontSize: '0.75rem' }}>
                           {item.label}
                         </div>

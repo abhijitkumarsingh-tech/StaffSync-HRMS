@@ -153,10 +153,10 @@ const LeavesPage = () => {
       {/* Leave Balance Summary */}
       <div className="row g-3">
         {[
-          { label: 'Casual Leave', days: balance.casual, color: '#0d9488' },
-          { label: 'Sick Leave', days: balance.sick, color: '#3b82f6' },
-          { label: 'Annual Leave', days: balance.annual, color: '#0f294a' },
-          { label: 'Emergency Leave', days: balance.emergency, color: '#f59e0b' },
+          { label: 'Casual Leave', days: balance.casual, color: '#34d399' },
+          { label: 'Sick Leave', days: balance.sick, color: '#38bdf8' },
+          { label: 'Annual Leave', days: balance.annual, color: '#a78bfa' },
+          { label: 'Emergency Leave', days: balance.emergency, color: '#fbbf24' },
         ].map((item) => (
           <div key={item.label} className="col-6 col-lg-3">
             <div className="ss-card p-3 d-flex align-items-center justify-content-between">
@@ -176,7 +176,7 @@ const LeavesPage = () => {
       <div className="ss-card p-3 p-md-4">
         <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-3">
           <div>
-            <h5 className="fw-bold mb-1" style={{ color: '#0f294a' }}>
+            <h5 className="ss-page-title mb-1">
               Leave Applications & Approvals
             </h5>
             <p className="text-muted small mb-0">
@@ -413,9 +413,9 @@ const LeavesPage = () => {
                   </div>
                 </div>
 
-                <div className="p-2 px-3 rounded-3 bg-light border d-flex justify-content-between align-items-center small">
+                <div className="p-2 px-3 ss-subcard d-flex justify-content-between align-items-center small">
                   <span className="text-muted">Calculated Duration:</span>
-                  <span className="fw-bold text-dark">
+                  <span className="fw-bold" style={{ color: 'var(--ss-emerald-bright)' }}>
                     {calculatedDays > 0 ? `${calculatedDays} day(s)` : 'Select valid dates'}
                   </span>
                 </div>
@@ -461,7 +461,7 @@ const LeavesPage = () => {
             </div>
             <form onSubmit={handleReviewSubmit}>
               <div className="ss-modal-body d-flex flex-column gap-3">
-                <div className="small bg-light p-3 rounded-3 border">
+                <div className="small ss-subcard p-3">
                   <div className="fw-semibold">
                     {reviewTarget.employee?.firstName} {reviewTarget.employee?.lastName}
                   </div>

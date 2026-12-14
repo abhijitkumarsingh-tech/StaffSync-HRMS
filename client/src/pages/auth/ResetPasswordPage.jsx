@@ -59,7 +59,7 @@ const ResetPasswordPage = () => {
     <div className="ss-auth-wrapper">
       <div className="ss-auth-card p-4 p-sm-5" style={{ maxWidth: 520 }}>
         <div className="d-flex align-items-center justify-content-between mb-4">
-          <div className="ss-brand-badge" style={{ color: '#0f294a' }}>
+          <div className="ss-brand-badge">
             <span className="ss-brand-icon">
               <i className="bi bi-layers-half" />
             </span>
@@ -70,7 +70,7 @@ const ResetPasswordPage = () => {
           </Link>
         </div>
 
-        <h4 className="fw-bold mb-1" style={{ color: '#0f294a' }}>
+        <h4 className="ss-page-title mb-1">
           Set a new password
         </h4>
         <p className="text-muted small mb-4">

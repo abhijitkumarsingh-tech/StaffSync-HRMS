@@ -4,7 +4,7 @@ const LoadingSpinner = ({ fullScreen = false, text = 'Loading data...' }) => {
       <div
         className="spinner-border mb-2"
         role="status"
-        style={{ color: '#0d9488', width: '2.25rem', height: '2.25rem' }}
+        style={{ color: '#10b981', width: '2.25rem', height: '2.25rem' }}
       >
         <span className="visually-hidden">Loading...</span>
       </div>
@@ -14,7 +14,10 @@ const LoadingSpinner = ({ fullScreen = false, text = 'Loading data...' }) => {
 
   if (fullScreen) {
     return (
-      <div className="min-vh-100 d-flex align-items-center justify-content-center bg-light">
+      <div
+        className="min-vh-100 d-flex align-items-center justify-content-center"
+        style={{ backgroundColor: 'var(--ss-bg)' }}
+      >
         {content}
       </div>
     );

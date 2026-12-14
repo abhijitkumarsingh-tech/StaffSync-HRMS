@@ -77,14 +77,14 @@ const Topbar = ({ onToggleSidebar }) => {
       <div className="d-flex align-items-center gap-3">
         <button
           type="button"
-          className="btn btn-light border d-lg-none"
+          className="btn ss-topbar-btn d-lg-none"
           onClick={onToggleSidebar}
           aria-label="Open menu"
         >
           <i className="bi bi-list fs-5" />
         </button>
         <div>
-          <h5 className="mb-0 fw-bold" style={{ color: '#0f294a', fontSize: '1.05rem' }}>
+          <h5 className="mb-0 ss-page-title" style={{ fontSize: '1.05rem' }}>
             {title}
           </h5>
           <span className="text-muted d-none d-sm-inline" style={{ fontSize: '0.75rem' }}>
@@ -103,16 +103,16 @@ const Topbar = ({ onToggleSidebar }) => {
         <div className="position-relative" ref={notifRef}>
           <button
             type="button"
-            className="btn btn-light border position-relative rounded-circle p-2"
+            className="btn ss-topbar-btn position-relative rounded-circle p-2"
             style={{ width: 40, height: 40 }}
             onClick={() => setShowNotif((prev) => !prev)}
             aria-label="Notifications"
           >
-            <i className="bi bi-bell text-dark" />
+            <i className="bi bi-bell" />
             {notifications.length > 0 && (
               <span
                 className="position-absolute top-0 start-100 translate-middle badge rounded-pill"
-                style={{ backgroundColor: importantCount > 0 ? '#ef4444' : '#0d9488', fontSize: '0.65rem' }}
+                style={{ backgroundColor: importantCount > 0 ? '#ef4444' : '#10b981', fontSize: '0.65rem' }}
               >
                 {notifications.length}
               </span>
@@ -128,8 +128,7 @@ const Topbar = ({ onToggleSidebar }) => {
                 <span className="fw-bold small">Announcements</span>
                 <Link
                   to="/announcements"
-                  className="small text-decoration-none"
-                  style={{ color: '#0d9488' }}
+                  className="small text-decoration-none ss-accent-link fw-semibold"
                   onClick={() => setShowNotif(false)}
                 >
                   View all
@@ -171,13 +170,13 @@ const Topbar = ({ onToggleSidebar }) => {
         <div className="position-relative" ref={profileRef}>
           <button
             type="button"
-            className="btn btn-light border d-flex align-items-center gap-2 rounded-pill py-1 px-2 pe-3"
+            className="btn ss-topbar-btn d-flex align-items-center gap-2 rounded-pill py-1 px-2 pe-3"
             onClick={() => setShowProfileMenu((prev) => !prev)}
           >
             <span className="ss-avatar" style={{ width: 30, height: 30, fontSize: '0.75rem' }}>
               {employee ? `${employee.firstName?.[0] || ''}${employee.lastName?.[0] || ''}` : 'U'}
             </span>
-            <span className="d-none d-md-inline small fw-semibold text-dark">
+            <span className="d-none d-md-inline small fw-semibold">
               {employee ? `${employee.firstName} ${employee.lastName}` : user?.email}
             </span>
             <i className="bi bi-chevron-down small text-muted" />

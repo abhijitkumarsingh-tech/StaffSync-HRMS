@@ -147,7 +147,7 @@ const ProfilePage = () => {
       {/* Editable Forms */}
       <div className="col-lg-8 d-flex flex-column gap-4">
         <div className="ss-card p-4">
-          <h6 className="fw-bold mb-1" style={{ color: '#0f294a' }}>
+          <h6 className="ss-page-title mb-1">
             Personal Contact Information
           </h6>
           <p className="text-muted small mb-3">
@@ -219,7 +219,7 @@ const ProfilePage = () => {
         </div>
 
         <div className="ss-card p-4">
-          <h6 className="fw-bold mb-1" style={{ color: '#0f294a' }}>
+          <h6 className="ss-page-title mb-1">
             Account Security
           </h6>
           <p className="text-muted small mb-3">Change your password to keep your account secure.</p>

@@ -82,15 +82,15 @@ const LoginPage = () => {
 
           <div className="d-flex flex-column gap-3 small">
             <div className="d-flex align-items-center gap-2 text-white-50">
-              <i className="bi bi-shield-lock-fill text-info fs-5" />
+              <i className="bi bi-shield-lock-fill fs-5" style={{ color: '#34d399' }} />
               <span>Role-based dashboards for HR, Managers & Employees</span>
             </div>
             <div className="d-flex align-items-center gap-2 text-white-50">
-              <i className="bi bi-calendar-check-fill text-info fs-5" />
+              <i className="bi bi-calendar-check-fill fs-5" style={{ color: '#34d399' }} />
               <span>Real-time leave balances & overlap prevention</span>
             </div>
             <div className="d-flex align-items-center gap-2 text-white-50">
-              <i className="bi bi-graph-up-arrow text-info fs-5" />
+              <i className="bi bi-graph-up-arrow fs-5" style={{ color: '#34d399' }} />
               <span>Live MongoDB analytics & attendance reports</span>
             </div>
           </div>
@@ -99,7 +99,7 @@ const LoginPage = () => {
         {/* Right Form Panel */}
         <div className="col-lg-7 p-4 p-sm-5">
           <div className="d-lg-none mb-4">
-            <div className="ss-brand-badge" style={{ color: '#0f294a' }}>
+            <div className="ss-brand-badge">
               <span className="ss-brand-icon">
                 <i className="bi bi-layers-half" />
               </span>
@@ -107,7 +107,7 @@ const LoginPage = () => {
             </div>
           </div>
 
-          <h3 className="fw-bold mb-1" style={{ color: '#0f294a' }}>
+          <h3 className="ss-page-title mb-1">
             Sign in to your workspace
           </h3>
           <p className="text-muted small mb-4">
@@ -161,8 +161,7 @@ const LoginPage = () => {
                 </label>
                 <Link
                   to="/forgot-password"
-                  className="small fw-semibold text-decoration-none"
-                  style={{ color: '#0d9488' }}
+                  className="small fw-semibold text-decoration-none ss-accent-link"
                 >
                   Forgot password?
                 </Link>
@@ -210,7 +209,7 @@ const LoginPage = () => {
 
           <div className="mt-4 pt-3 border-top d-flex flex-wrap justify-content-between align-items-center gap-2 small text-muted">
             <span>New organization?</span>
-            <Link to="/register" className="fw-semibold text-decoration-none" style={{ color: '#0d9488' }}>
+            <Link to="/register" className="fw-semibold text-decoration-none ss-accent-link">
               Initial HR Workspace Setup →
             </Link>
           </div>

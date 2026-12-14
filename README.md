@@ -154,7 +154,7 @@ npm run dev:client
 | Module | Base Endpoint | Key Operations |
 | :--- | :--- | :--- |
 | Health | `/api/health` | Service health check |
-| Auth | `/api/auth` | `GET /setup-status`, `POST /register`, `POST /login`, `GET /me`, `PUT /change-password`, `POST /logout` |
+| Auth | `/api/auth` | `GET /setup-status`, `POST /register`, `POST /login`, `POST /forgot-password`, `POST /reset-password/:token`, `GET /me`, `PUT /change-password`, `POST /logout` |
 | Dashboard | `/api/dashboard` | `GET /`, `GET /hr` (HR), `GET /manager` (Manager), `GET /employee` (Employee) |
 | Departments | `/api/departments` | `GET /`, `POST /` (HR), `PUT /:id` (HR), `DELETE /:id` (HR) |
 | Employees | `/api/employees` | `GET /` (HR/Mgr), `GET /managers` (HR), `POST /managers` (HR), `POST /` (HR), `GET /:id`, `PUT /:id` (HR), `PUT /me/profile`, `DELETE /:id` (HR) |

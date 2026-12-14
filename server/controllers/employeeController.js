@@ -1,7 +1,11 @@
 const Employee = require('../models/Employee');
 const User = require('../models/User');
 const Department = require('../models/Department');
+const LeaveRequest = require('../models/LeaveRequest');
+const Attendance = require('../models/Attendance');
+const TrainingRegistration = require('../models/TrainingRegistration');
 const generateEmployeeId = require('../utils/employeeIdGenerator');
+const { escapeRegex } = require('../utils/regexHelper');
 
 const LEAVE_FIELD_POPULATE = [
   { path: 'department', select: 'name code' },
@@ -42,7 +46,7 @@ const getEmployees = async (req, res, next) => {
     }
 
     if (search.trim()) {
-      const regex = new RegExp(search.trim(), 'i');
+      const regex = new RegExp(escapeRegex(search.trim()), 'i');
       filter.$or = [
         { firstName: regex },
         { lastName: regex },
@@ -537,7 +541,13 @@ const deleteEmployee = async (req, res, next) => {
       if (employee.user) {
         await User.findByIdAndDelete(employee.user);
       }
-      await Employee.updateMany({ manager: employee._id }, { $set: { manager: null } });
+      await Promise.all([
+        Employee.updateMany({ manager: employee._id }, { $set: { manager: null } }),
+        Department.updateMany({ head: employee._id }, { $set: { head: null } }),
+        LeaveRequest.deleteMany({ employee: employee._id }),
+        Attendance.deleteMany({ employee: employee._id }),
+        TrainingRegistration.deleteMany({ employee: employee._id }),
+      ]);
       await employee.deleteOne();
 
       return res.json({

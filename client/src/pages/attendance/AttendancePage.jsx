@@ -11,6 +11,7 @@ import {
 } from '../../services/attendanceService';
 import { getEmployees } from '../../services/employeeService';
 import { extractErrorMessage } from '../../services/api';
+import { getLocalDateKey } from '../../utils/dateUtils';
 import StatusBadge from '../../components/common/StatusBadge';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import EmptyState from '../../components/common/EmptyState';
@@ -39,7 +40,7 @@ const AttendancePage = () => {
   const [showManualModal, setShowManualModal] = useState(false);
   const [manualForm, setManualForm] = useState({
     employeeId: '',
-    dateKey: new Date().toISOString().split('T')[0],
+    dateKey: getLocalDateKey(),
     status: 'Present',
     notes: '',
   });

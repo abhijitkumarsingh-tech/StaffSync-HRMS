@@ -182,8 +182,20 @@ const getAttendanceRecords = async (req, res, next) => {
     }
 
     if (dateKey) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) {
+        return res.status(400).json({
+          success: false,
+          message: 'Date filter must be in YYYY-MM-DD format.',
+        });
+      }
       filter.dateKey = dateKey;
     } else if (month) {
+      if (!/^\d{4}-\d{2}$/.test(month)) {
+        return res.status(400).json({
+          success: false,
+          message: 'Month filter must be in YYYY-MM format.',
+        });
+      }
       filter.dateKey = new RegExp(`^${month}`);
     }
 
@@ -294,6 +306,13 @@ const getAttendanceReport = async (req, res, next) => {
     const now = new Date();
     const defaultMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
     const month = req.query.month || defaultMonth;
+
+    if (!/^\d{4}-\d{2}$/.test(month)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Month parameter must be in YYYY-MM format.',
+      });
+    }
 
     const empFilter = { employmentStatus: { $in: ['Active', 'On Leave'] } };
     if (req.user.role === 'manager') {

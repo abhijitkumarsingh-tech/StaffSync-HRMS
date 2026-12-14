@@ -9,7 +9,8 @@
     "dev:client": "npm --prefix client run dev",
     "start:server": "npm --prefix server start",
     "build:client": "npm --prefix client run build",
-    "seed": "npm --prefix server run seed"
+    "seed": "npm --prefix server run seed",
+    "test:server": "npm --prefix server test"
   },
   "keywords": ["hrms", "mern", "mongodb", "express", "react", "nodejs", "bootstrap5"],
   "license": "MIT"

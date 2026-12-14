@@ -1,4 +1,5 @@
 const Announcement = require('../models/Announcement');
+const { escapeRegex } = require('../utils/regexHelper');
 
 /**
  * List announcements (all active announcements, important first, then newest).
@@ -16,7 +17,7 @@ const getAnnouncements = async (req, res, next) => {
       filter.category = category;
     }
     if (search.trim()) {
-      const regex = new RegExp(search.trim(), 'i');
+      const regex = new RegExp(escapeRegex(search.trim()), 'i');
       filter.$or = [{ title: regex }, { description: regex }];
     }
 

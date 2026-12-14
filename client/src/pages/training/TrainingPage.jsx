@@ -104,6 +104,12 @@ const TrainingPage = () => {
       return;
     }
 
+    const capacity = Number(form.maxParticipants);
+    if (!Number.isFinite(capacity) || capacity < 1) {
+      toast.error('Participant capacity must be at least 1.');
+      return;
+    }
+
     setSubmitting(true);
     try {
       const res = editing
@@ -440,7 +446,12 @@ const TrainingPage = () => {
                       min="1"
                       className="form-control form-control-sm"
                       value={form.maxParticipants}
-                      onChange={(e) => setForm({ ...form, maxParticipants: Number(e.target.value) })}
+                      onChange={(e) =>
+                        setForm({
+                          ...form,
+                          maxParticipants: e.target.value === '' ? '' : Number(e.target.value),
+                        })
+                      }
                     />
                   </div>
                   <div className="col-12">

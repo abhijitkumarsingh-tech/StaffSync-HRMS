@@ -12,6 +12,7 @@ import {
 } from '../../services/employeeService';
 import { getDepartments } from '../../services/departmentService';
 import { extractErrorMessage } from '../../services/api';
+import { getLocalDateKey } from '../../utils/dateUtils';
 import StatusBadge from '../../components/common/StatusBadge';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import EmptyState from '../../components/common/EmptyState';
@@ -28,7 +29,7 @@ const INITIAL_FORM = {
   department: '',
   designation: '',
   manager: '',
-  joiningDate: new Date().toISOString().split('T')[0],
+  joiningDate: getLocalDateKey(),
   role: 'employee',
   employmentStatus: 'Active',
 };
@@ -144,7 +145,8 @@ const EmployeesPage = () => {
     if (e?.preventDefault) e.preventDefault();
     setFormError('');
 
-    if (!form.firstName.trim() || !form.lastName.trim() || !form.email.trim() || !form.phone.trim() || !form.designation.trim()) {
+    const phoneMissingOnCreate = !editingEmp && !form.phone.trim();
+    if (!form.firstName.trim() || !form.lastName.trim() || !form.email.trim() || phoneMissingOnCreate || !form.designation.trim()) {
       setFormError('First name, last name, email, phone, and designation are required.');
       return;
     }
@@ -560,13 +562,15 @@ const EmployeesPage = () => {
                     </div>
                   )}
                   <div className="col-sm-6">
-                    <label className="form-label small fw-semibold">Phone *</label>
+                    <label className="form-label small fw-semibold">
+                      Phone {!editingEmp ? '*' : ''}
+                    </label>
                     <input
                       type="text"
                       className="form-control form-control-sm"
                       value={form.phone}
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                      required
+                      required={!editingEmp}
                     />
                   </div>
                   <div className="col-sm-6">

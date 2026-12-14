@@ -155,9 +155,18 @@ const LoginPage = () => {
             </div>
 
             <div className="mb-4">
-              <label htmlFor="loginPassword" className="form-label small fw-semibold">
-                Password
-              </label>
+              <div className="d-flex justify-content-between align-items-center mb-1">
+                <label htmlFor="loginPassword" className="form-label small fw-semibold mb-0">
+                  Password
+                </label>
+                <Link
+                  to="/forgot-password"
+                  className="small fw-semibold text-decoration-none"
+                  style={{ color: '#0d9488' }}
+                >
+                  Forgot password?
+                </Link>
+              </div>
               <div className="input-group">
                 <span className="input-group-text bg-light">
                   <i className="bi bi-lock text-muted" />

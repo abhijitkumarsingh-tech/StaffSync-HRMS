@@ -66,10 +66,9 @@ const Topbar = ({ onToggleSidebar }) => {
   };
 
   const title =
-    PAGE_TITLES[location.pathname] ||
-    (location.pathname === '/employees' && user?.role === 'manager'
+    location.pathname === '/employees' && user?.role === 'manager'
       ? 'Team Management'
-      : 'StaffSync HRMS');
+      : PAGE_TITLES[location.pathname] || 'StaffSync HRMS';
 
   const importantCount = notifications.filter((n) => n.isImportant).length;
 
@@ -121,7 +120,10 @@ const Topbar = ({ onToggleSidebar }) => {
           </button>
 
           {showNotif && (
-            <div className="ss-dropdown-menu p-0" style={{ width: 320 }}>
+            <div
+              className="ss-dropdown-menu p-0"
+              style={{ width: 320, maxWidth: 'calc(100vw - 2rem)' }}
+            >
               <div className="d-flex align-items-center justify-content-between px-3 py-2 border-bottom bg-light rounded-top">
                 <span className="fw-bold small">Announcements</span>
                 <Link

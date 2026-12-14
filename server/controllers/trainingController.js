@@ -1,6 +1,7 @@
 const Training = require('../models/Training');
 const TrainingRegistration = require('../models/TrainingRegistration');
 const Employee = require('../models/Employee');
+const { escapeRegex } = require('../utils/regexHelper');
 
 /**
  * List all training programs with participant counts and current employee's registration status.
@@ -14,7 +15,7 @@ const getTrainings = async (req, res, next) => {
     if (status) filter.status = status;
     if (category) filter.category = category;
     if (search.trim()) {
-      const regex = new RegExp(search.trim(), 'i');
+      const regex = new RegExp(escapeRegex(search.trim()), 'i');
       filter.$or = [{ title: regex }, { description: regex }, { category: regex }, { instructor: regex }];
     }
 
@@ -90,6 +91,15 @@ const createTraining = async (req, res, next) => {
       });
     }
 
+    const parsedCapacity =
+      maxParticipants !== undefined && maxParticipants !== '' ? Number(maxParticipants) : 30;
+    if (!Number.isFinite(parsedCapacity) || parsedCapacity < 1) {
+      return res.status(400).json({
+        success: false,
+        message: 'Maximum participants must be at least 1.',
+      });
+    }
+
     const training = await Training.create({
       title: title.trim(),
       description: description.trim(),
@@ -98,7 +108,7 @@ const createTraining = async (req, res, next) => {
       duration: duration.trim(),
       instructor: (instructor || 'Internal L&D Team').trim(),
       location: (location || 'Virtual / Training Room A').trim(),
-      maxParticipants: maxParticipants || 30,
+      maxParticipants: parsedCapacity,
       status,
       createdBy: req.user._id,
     });
